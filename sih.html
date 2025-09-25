@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type ="image/jpg" href="image crop.jpg">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title><u>AgriSmart Planner</u></title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f0f4f8;
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 600px;
+      margin: auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+      text-align: center;
+      color: #2c3e50;
+    }
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold ;
+    }
+    select, input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+    }
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 12px;
+      background-color: #27ae60;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #219150;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>AgriSmart Planner</h2>
+    <form id="agriForm">
+      <label for="location">📍 Location</label>
+      <select id="location">
+        <option value="">Select your region</option>
+        <option value="Jabalpur">Jabalpur</option>
+        <option value="Indore">Indore</option>
+        <option value="Bhopal">Bhopal</option>
+        <option value="Ranchi">Ranchi</option>
+        <<option value="Dhanbad">Dhanbad</option>
+        <option value="..more">..more</option>
+        <!-- Add more regions -->
+      </select>
+
+      <label for="weather">🌦 Weather Condition</label>
+      <select id="weather">
+        <option value="">Choose weather</option>
+        <option value="Dry">Dry</option>
+        <option value="Humid">Humid</option>
+        <option value="Rainy">Rainy</option>
+      </select>
+
+      <label for="soil">🌱 Soil Type</label>
+      <select id="soil">
+        <option value="">Select soil type</option>
+        <option value="Black">Black Soil</option>
+        <option value="Red">Red Soil</option>
+        <option value="Alluvial">Alluvial Soil</option>
+        <option value ="arpit soil">arpit Soil</option>
+      </select>
+
+      <label for="demand">📈 Crop Demand</label>
+      <select id="demand">
+        <option value="">Select demand level</option>
+        <option value="High">High</option>
+        <option value="Medium">Medium</option>
+        <option value="Low">Low</option>
+      </select>
+
+      <label for="season">🗓 Season</label>
+      <select id="season">
+        <option value="">Select season</option>
+        <option value="Kharif">Kharif</option>
+        <option value="Rabi">Rabi</option>
+        <option value="Zaid">Zaid</option>
+      </select>
+
+      <button type="submit">Get Recommendations</button>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById('agriForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const location = document.getElementById('location').value;
+      const weather = document.getElementById('weather').value;
+      const soil = document.getElementById('soil').value;
+      const demand = document.getElementById('demand').value;
+      const season = document.getElementById('season').value;
+
+      alert(`📊 You selected:
+      Location: ${location}
+      Weather: ${weather}
+      Soil Type: ${soil}
+      Crop Demand: ${demand}
+      Season: ${season}`);
+    });
+  </script>
+</body>
+</html>

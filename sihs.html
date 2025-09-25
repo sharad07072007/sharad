@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#1b5e20" />
+  <title>AgriSmart Planner</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="assets/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <img src="assets/icon-192.png" alt="AgriSmart logo" />
+      <div>
+        <h1>AgriSmart Planner</h1>
+        <span class="tagline">Smart crop planning for Indian farmers</span>
+      </div>
+    </div>
+    <nav>
+      <button id="installBtn" class="btn ghost" hidden>Install App</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2 class="card-title">Plan your season</h2>
+      <form id="plannerForm" class="grid">
+        <div class="field">
+          <label for="location">Location</label>
+          <div class="row">
+            <input id="location" name="location" placeholder="City / District" autocomplete="off" />
+            <button type="button" id="detectLocation" class="btn">Detect</button>
+          </div>
+          <small id="locationHint" class="hint">Allow location to auto-detect your district</small>
+        </div>
+
+        <div class="field">
+          <label for="state">State/UT</label>
+          <select id="state" name="state"></select>
+        </div>
+
+        <div class="field">
+          <label for="weather">Weather</label>
+          <select id="weather" name="weather">
+            <option value="">Choose</option>
+            <option>Dry</option>
+            <option>Humid</option>
+            <option>Rainy</option>
+            <option>Hot</option>
+            <option>Cold</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="soil">Soil Type</label>
+          <select id="soil" name="soil">
+            <option value="">Choose</option>
+            <option value="Alluvial">Alluvial</option>
+            <option value="Black">Black (Regur)</option>
+            <option value="Red">Red</option>
+            <option value="Laterite">Laterite</option>
+            <option value="Arid">Arid/Desert</option>
+            <option value="Mountain">Mountain</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="demand">Market Demand</label>
+          <select id="demand" name="demand">
+            <option value="">Choose</option>
+            <option>High</option>
+            <option>Medium</option>
+            <option>Low</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="season">Season</label>
+          <select id="season" name="season">
+            <option value="">Choose</option>
+            <option>Kharif</option>
+            <option>Rabi</option>
+            <option>Zaid</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="acreage">Land Size (acre)</label>
+          <input id="acreage" name="acreage" type="number" min="0" step="0.1" placeholder="e.g. 2" />
+        </div>
+
+        <div class="field full">
+          <button class="btn primary" type="submit">Get Recommendations</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">Recommendations</h2>
+      <div id="results" class="results"></div>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">Sowing & Harvest Calendar</h2>
+      <div id="calendar" class="calendar"></div>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">Inputs & Cost Planner</h2>
+      <div id="inputs" class="inputs"></div>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">Profitability</h2>
+      <canvas id="profitChart" height="120"></canvas>
+      <div class="row end">
+        <button id="downloadPlan" class="btn ghost">Download PDF</button>
+        <button id="printPlan" class="btn ghost">Print</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© 2025 AgriSmart Planner</span>
+    <span>Made for Indian farmers • Built for offline use</span>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="./data/states.js"></script>
+  <script src="./data/crops.js"></script>
+  <script src="./app.js"></script>
+</body>
